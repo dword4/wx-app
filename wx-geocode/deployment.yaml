@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wx-geolocate
+  labels:
+    app: wx-geolocate
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: wx-geolocate
+  template:
+    metadata:
+      labels:
+        app: wx-geolocate
+    spec:
+      containers:
+        - name: wx-geolocate
+          image: registry.itsn.network/wx-geolocate:latest   # swap for your actual registry/tag
+          ports:
+            - containerPort: 5001
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 300m
+              memory: 256Mi
+          readinessProbe:
+            httpGet:
+              path: /geolocate?location=test
+              port: 5001
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /geolocate?location=test
+              port: 5001
+            initialDelaySeconds: 15
+            periodSeconds: 20
