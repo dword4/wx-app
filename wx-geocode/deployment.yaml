@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: wx-geolocate
-          image: registry.itsn.network/wx-geolocate:latest   # swap for your actual registry/tag
+          image: ghcr.io/dword4/wx-geocode:latest   # swap for your actual registry/tag
           ports:
             - containerPort: 5001
           resources:
