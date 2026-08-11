@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wx-rest-api
+  labels:
+    app: wx-rest-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: wx-rest-api
+  template:
+    metadata:
+      labels:
+        app: wx-rest-api
+    spec:
+      containers:
+        - name: wx-rest-api
+          image: ghcr.io/dword4/wx-rest-api:latest   # swap for your actual registry/tag
+          ports:
+            - containerPort: 5002
+          env:
+            - name: appid
+              valueFrom:
+                secretKeyRef:
+                  name: wx-api-secrets
+                  key: APPID
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 300m
+              memory: 256Mi
+          readinessProbe:
+            httpGet:
+              path: /api/v1/version
+              port: 5002
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/v1/version
+              port: 5002
+            initialDelaySeconds: 15
+            periodSeconds: 20

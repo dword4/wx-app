@@ -28,13 +28,13 @@ spec:
               memory: 256Mi
           readinessProbe:
             httpGet:
-              path: /geolocate?location=test
+              path: /geolocate?q=22657
               port: 5001
             initialDelaySeconds: 5
             periodSeconds: 10
           livenessProbe:
             httpGet:
-              path: /geolocate?location=test
+              path: /geolocate?q=22657
               port: 5001
             initialDelaySeconds: 15
             periodSeconds: 20
